@@ -30,7 +30,7 @@ Check out all my projects in the [Projects Section](#) of the portfolio.
 ## 📎 Resume
 
 You can view or download my resume here:  
-[📄 See My Resume](https://drive.google.com/file/d/1JQxPDhwNf7oNajvvXjWuNv-xYDZqBevW/view?usp=sharing)
+[📄 See My Resume](https://drive.google.com/file/d/1o2h89I-b17jvSKOjN3aFKiX7h3V8sjOs/view?usp=sharing)
 
 ## 🔧 Technologies Used
 
