@@ -26,7 +26,7 @@ const greeting = {
     "A passionate Full Stack Software Developer 🚀 having an experience of building Web applications with JavaScript,Reactjs,Nodejs and some other cool libraries and frameworks."
   ),
   resumeLink:
-    "https://drive.google.com/file/d/1JQxPDhwNf7oNajvvXjWuNv-xYDZqBevW/view?usp=sharing", // Set to empty to hide the button
+    "https://drive.google.com/file/d/1o2h89I-b17jvSKOjN3aFKiX7h3V8sjOs/view?usp=sharing", // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
 
