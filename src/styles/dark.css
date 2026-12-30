@@ -1,0 +1,243 @@
+/*
+ * Dark mode.
+ *
+ * The hero, open source, work, recognition and contact sections are dark in
+ * both themes. This file re-colours the three light ones (About, Skills and
+ * Journey) and the seam where the intro hands over to About.
+ */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c1133;
+  --cream: #121530;
+}
+
+/* Inside the re-coloured sections "ink" is the text colour, so it turns light,
+   and the blues used for labels and italics move up to read on navy. */
+html[data-theme="dark"] :is(.about, .skills, .journey) {
+  --ink: #eef1ff;
+  --ink-soft: #a4acd9;
+  --blue-700: #8db3ff;
+  --blue-600: #86adff;
+}
+
+/* Dark on dark: a faint rim of light keeps each rising cap readable. */
+html[data-theme="dark"] .cap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Buttons that were dark on a light page flip to light on a dark one. */
+html[data-theme="dark"] :is(.about, .skills, .journey) .pill.dark {
+  background: #fff;
+  color: #0d1233;
+}
+
+html[data-theme="dark"] :is(.about, .skills, .journey) .pill.dark .dot {
+  background: #0d1233;
+  color: #fff;
+}
+
+html[data-theme="dark"] :is(.about, .skills, .journey) .pill.dark:hover {
+  background: #fff;
+  box-shadow: 0 10px 40px -10px rgba(120, 160, 255, 0.7);
+}
+
+/* ---------- intro: the curtain stays blue but ends deep, not pale ---------- */
+
+html[data-theme="dark"] .curtain-fill.blue {
+  background: linear-gradient(
+    180deg,
+    #1560e3 0%,
+    #2a6fec 34%,
+    #2b55c8 74%,
+    #1b2c86 100%
+  );
+}
+
+html[data-theme="dark"] .curtain-fill.arch {
+  background: linear-gradient(
+    180deg,
+    #175fde 12%,
+    #2f6fe6 40%,
+    #2a4fc0 70%,
+    #17246f 92%
+  );
+}
+
+html[data-theme="dark"] :is(.curtain-note, .curtain-sign) {
+  color: #dbe6ff;
+}
+
+/* ---------- about ---------- */
+
+html[data-theme="dark"] .about-arch-shape {
+  background: linear-gradient(180deg, #1552d6 0%, #2f74ea 55%, #6ea6f8 100%);
+  box-shadow: 0 50px 90px -46px rgba(47, 116, 234, 0.7);
+}
+
+html[data-theme="dark"] .about-arch-shape::after {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 17, 51, 0),
+    rgba(12, 17, 51, 0.5)
+  );
+}
+
+html[data-theme="dark"] .about-facts,
+html[data-theme="dark"] .about-facts > div {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .postcard-in {
+  box-shadow:
+    0 40px 60px -30px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="dark"] .postcard:hover .postcard-in {
+  box-shadow: 0 60px 80px -36px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- skills ---------- */
+
+html[data-theme="dark"] .family {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .family:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+html[data-theme="dark"] .family.is-on {
+  background: #eef1ff;
+  color: #0d1233;
+}
+
+html[data-theme="dark"] .family.is-on i {
+  box-shadow: 0 0 0 1px rgba(13, 18, 51, 0.3);
+}
+
+/* The same blue ramp, with its dark end lifted so the tiles stand off the page. */
+html[data-theme="dark"] .f-lang {
+  --tile: #1b2670;
+  --edge: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .f-backend {
+  --tile: #24379c;
+  --edge: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .f-data {
+  --tile: #2c4fc4;
+}
+
+html[data-theme="dark"] .f-frontend {
+  --tile: #3f74ea;
+}
+
+html[data-theme="dark"] .f-core {
+  --tile: rgba(255, 255, 255, 0.05);
+  --tfg: #eef1ff;
+  --edge: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="dark"] .el:hover,
+html[data-theme="dark"] .el:focus-visible,
+html[data-theme="dark"] .el.is-current {
+  box-shadow:
+    0 0 0 1px var(--edge, transparent) inset,
+    0 18px 30px -12px rgba(0, 0, 0, 0.8);
+}
+
+html[data-theme="dark"] .detail-art {
+  box-shadow:
+    0 0 0 1px rgba(13, 18, 51, 0.07) inset,
+    0 24px 40px -16px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 899px) {
+  html[data-theme="dark"] .detail {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ---------- journey ---------- */
+
+html[data-theme="dark"] .journey {
+  --cap-color: #17227c;
+  background: #17227c;
+}
+
+html[data-theme="dark"] .journey .stage {
+  background:
+    radial-gradient(
+      70% 80% at 24% 52%,
+      rgba(92, 136, 255, 0.34) 0%,
+      rgba(92, 136, 255, 0) 62%
+    ),
+    linear-gradient(170deg, #17227c 0%, #121a5e 52%, #0d1549 100%);
+}
+
+html[data-theme="dark"] .dial-ring {
+  stroke: rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="dark"] .dial-sweep {
+  filter: drop-shadow(0 0 12px rgba(120, 165, 255, 0.55));
+}
+
+html[data-theme="dark"] .dial-tick line {
+  stroke: rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="dark"] .dial-tick circle {
+  fill: #141d68;
+  stroke: rgba(255, 255, 255, 0.6);
+}
+
+html[data-theme="dark"] .dial-tick.is-done circle,
+html[data-theme="dark"] .dial-tick.is-on circle {
+  fill: #fff;
+  stroke: #fff;
+}
+
+html[data-theme="dark"] .dial-tick text {
+  fill: rgba(255, 255, 255, 0.52);
+}
+
+html[data-theme="dark"] .dial-tick.is-on text {
+  fill: #fff;
+}
+
+html[data-theme="dark"] .dial-knob circle {
+  fill: #3b82f6;
+  stroke: #fff;
+}
+
+html[data-theme="dark"] .journey-text h2 em {
+  color: var(--blue-300);
+}
+
+html[data-theme="dark"] .journey-item {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="dark"] .journey-kicker span {
+  background: #eef1ff;
+  color: #0d1233;
+}
+
+html[data-theme="dark"] .journey-item p {
+  color: #c6cdee;
+}
+
+/* ---------- the switch itself ---------- */
+
+/* The new theme opens out from the toggle in a circle (see lib/theme.js). */
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

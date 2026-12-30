@@ -1,0 +1,46 @@
+.pre {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--navy-950);
+  color: var(--fg);
+}
+
+.pre-word {
+  overflow: hidden;
+  font-size: clamp(27px, 5.4vw, 62px);
+  padding: 0.5em 0.2em;
+}
+
+.pre-word-in {
+  display: block;
+  animation: pre-in 0.7s var(--ease) both;
+}
+
+.pre-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--blue-500);
+  transform-origin: 0 50%;
+  animation: pre-bar 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+@keyframes pre-in {
+  from {
+    transform: translateY(210%);
+  }
+}
+
+@keyframes pre-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
