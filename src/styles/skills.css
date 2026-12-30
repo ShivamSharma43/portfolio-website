@@ -1,0 +1,413 @@
+.skills {
+  --cap-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+  z-index: 4;
+}
+
+.skills-in {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 13vh var(--pad) 36vh;
+  min-height: calc(var(--vh) * 100);
+}
+
+.skills-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.skills-head .kicker {
+  color: var(--blue-700);
+  margin-bottom: 22px;
+}
+
+.skills-head h2 {
+  font-size: clamp(38px, 5.4vw, 92px);
+}
+
+.skills-head em {
+  color: var(--blue-600);
+}
+
+.skills-head p {
+  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  padding-bottom: 8px;
+}
+
+/* ---------- family filters ---------- */
+
+.families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(26px, 5vh, 48px);
+}
+
+.family {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 14px 0 10px;
+  border-radius: 99px;
+  background: rgba(13, 18, 51, 0.06);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.4s var(--ease);
+}
+
+.family i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tile);
+  box-shadow: 0 0 0 1px var(--edge, transparent) inset;
+}
+
+.family:hover {
+  background: rgba(13, 18, 51, 0.11);
+}
+
+.family.is-on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.family.is-on i {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- table ---------- */
+
+.skills-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 310px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(22px, 4vh, 40px);
+}
+
+.table {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(5px, 0.6vw, 9px);
+  perspective: 1200px;
+}
+
+.el {
+  position: relative;
+  aspect-ratio: 1 / 1.06;
+  border-radius: clamp(6px, 0.7vw, 11px);
+  background: var(--tile);
+  color: var(--tfg);
+  box-shadow: 0 0 0 1px var(--edge, transparent) inset;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 9% 10% 9%;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.4s,
+    box-shadow 0.4s,
+    filter 0.4s;
+}
+
+.el-no {
+  position: absolute;
+  left: 10%;
+  top: 8%;
+  font-family: var(--mono);
+  font-size: clamp(7px, 0.62vw, 10px);
+  opacity: 0.6;
+}
+
+/* The tool's own logo, on a white chip so dark marks read on dark tiles. */
+.el-mark {
+  position: absolute;
+  right: 8%;
+  top: 8%;
+  width: 31%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 28%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(13, 18, 51, 0.18);
+}
+
+.el-mark svg {
+  width: 68%;
+  height: 68%;
+}
+
+.el-mark.is-glyph {
+  background: none;
+  box-shadow: none;
+  opacity: 0.75;
+}
+
+.el-mark.is-glyph svg {
+  width: 86%;
+  height: 86%;
+}
+
+.el-sym {
+  font-size: clamp(15px, 2vw, 32px);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.el-name {
+  margin-top: 0.4em;
+  font-size: clamp(6.5px, 0.66vw, 10.5px);
+  line-height: 1.15;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.el:hover,
+.el:focus-visible,
+.el.is-current {
+  transform: translateY(-5px) scale(1.045);
+  z-index: 2;
+  box-shadow:
+    0 0 0 1px var(--edge, transparent) inset,
+    0 18px 30px -14px rgba(13, 18, 51, 0.55);
+}
+
+.el.is-current {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.el.is-dim {
+  opacity: 0.16;
+  filter: saturate(0.4);
+}
+
+.f-lang {
+  --tile: #121950;
+  --tfg: #fff;
+}
+.f-backend {
+  --tile: #1e2b7e;
+  --tfg: #fff;
+}
+.f-data {
+  --tile: #2746ae;
+  --tfg: #fff;
+}
+.f-frontend {
+  --tile: #3869dc;
+  --tfg: #fff;
+}
+.f-tools {
+  --tile: #6f9cec;
+  --tfg: #0d1233;
+}
+.f-cloud {
+  --tile: #a5c3f3;
+  --tfg: #0d1233;
+}
+.f-ai {
+  --tile: #d0ddf1;
+  --tfg: #0d1233;
+}
+.f-core {
+  --tile: rgba(255, 255, 255, 0.35);
+  --tfg: #0d1233;
+  --edge: rgba(13, 18, 51, 0.24);
+}
+
+/* ---------- detail ---------- */
+
+.detail {
+  position: sticky;
+  top: 16vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(16px, 2vw, 30px) 8px;
+}
+
+.detail-art {
+  width: clamp(88px, 9.5vw, 148px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(13, 18, 51, 0.07) inset,
+    0 22px 30px -16px rgba(13, 18, 51, 0.4);
+  animation: art-in 0.55s var(--ease) both;
+}
+
+.detail-art svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* Ideas with no logo of their own get a drawn glyph on the family colour. */
+.detail-art.is-glyph {
+  background: var(--tile);
+  color: var(--tfg);
+  box-shadow:
+    0 0 0 1px var(--edge, transparent) inset,
+    0 22px 30px -16px rgba(13, 18, 51, 0.45);
+}
+
+.detail-art.is-glyph svg {
+  width: 54%;
+  height: 54%;
+}
+
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-14deg);
+  }
+}
+
+.detail-text {
+  animation: text-in 0.5s var(--ease) both;
+}
+
+@keyframes text-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.detail-no {
+  margin-top: clamp(18px, 3vh, 30px);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail h3 {
+  margin-top: 10px;
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.02;
+}
+
+.detail p {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .skills .table {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .skills-in {
+    padding: 11vh var(--pad) 34vh;
+  }
+
+  .skills-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .skills-head h2 {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+
+  .families {
+    gap: 6px;
+  }
+
+  .family {
+    height: 30px;
+    font-size: 11.5px;
+    padding: 0 12px 0 9px;
+  }
+
+  .skills-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .detail {
+    position: static;
+    order: -1;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 0 1px rgba(13, 18, 51, 0.08);
+    min-height: 104px;
+  }
+
+  .detail-art {
+    width: 64px;
+    flex: none;
+  }
+
+  .detail-sym {
+    font-size: 26px;
+  }
+
+  .detail-no {
+    margin-top: 0;
+  }
+
+  .detail h3 {
+    margin-top: 6px;
+    font-size: 24px;
+  }
+
+  .detail p {
+    margin-top: 6px;
+    font-size: 12px;
+    text-wrap: pretty;
+  }
+
+  .table {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .el-sym {
+    font-size: clamp(15px, 5vw, 24px);
+  }
+
+  .el-name {
+    font-size: clamp(6.5px, 1.9vw, 9px);
+  }
+
+  .el-no {
+    font-size: 7px;
+  }
+}
